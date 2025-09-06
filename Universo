@@ -1,0 +1,18 @@
+function animatePlanetSystem() {
+    // Check if the global textRings array exists
+    if (window.textRings) {
+        // Get the current time in seconds for animation
+        const time = Date.now() * 0.001;
+        // Loop through each ring group (likely a 3D object)
+        window.textRings.forEach((ringGroup, index) => {
+            const userData = ringGroup.userData;
+            if (!userData) return; // Skip if userData is missing
+            userData.angleoffset += userData.speed; // Update angle
+            // Compute a vertical bobbing animation
+            const verticalBob = Math.sin(time * (userData.tiltSpeed * 0.7)) * 0.3;
+            ringGroup.position.y = verticalBob; // Apply vertical position
+        });
+        // Update rotations after positions are set
+        updateTextRingsRotation();
+    }
+}
